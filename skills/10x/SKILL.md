@@ -11,7 +11,7 @@ Respect Hermes approvals. If permission is denied, unavailable or unclear, stop.
 
 Ask which part of the user’s workflow they want to improve. If the user names a feature, explain that feature directly. For an audit, agree on the project and time range and use the fewest relevant reads.
 
-- For workspace organization, use `workspaces_list` with the chosen project or search filter. Distinguish saved cloud records from workspaces on a selected host.
+- For workspace organization, use `workspaces_list` with `search`. Only add `project` when targeting a machine with `hostId`. Distinguish saved cloud records from workspaces on a selected host.
 - For task flow, use `tasks_list` with `assigneeMe: true` and the intended tracker. For recurring work, check `automations_list` with an agreed name filter.
 - For reporting, use `pages_list` with the selected workspace. Leave account profiles, terminal contents and other projects out of the audit.
 

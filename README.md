@@ -6,6 +6,8 @@ Run coding agents in separate Paradev workspaces and check their progress from H
 
 Use Hermes **1.0.0 or later**. Check with `hermes --version` before installing from source. Older clients can lose the approval setting when you add the OAuth connection.
 
+Before connecting, review [how Paradev handles your data](#permissions-and-data), including account-linked analytics. If you already have a server named `paradev`, check its URL and approval settings before making changes.
+
 When the Paradev entry is available in your catalog, run these commands in an interactive terminal.
 
 ```sh
@@ -16,13 +18,13 @@ hermes mcp add paradev --url https://api.paradev.com/mcp --auth oauth
 
 For a source install during review, replace the first command with `hermes plugins install ParadevAI/skills --ref <reviewed-commit-sha> --enable`. Use the full commit ID from the [catalog submission](https://github.com/NousResearch/hermes-agent/pull/177833). This edition lives on `distribution/hermes-mcp`. Installing the default branch gives you a different package.
 
-Before connecting, review [how Paradev handles your data](#permissions-and-data), including account-linked analytics. If you already have a server named `paradev`, check its URL and approval settings before making changes. Complete sign-in in your browser and check the Paradev organization before granting access. Hermes manages the OAuth credentials. Keep them out of chat.
+Complete sign-in in your browser and check the Paradev organization before granting access. Hermes manages the OAuth credentials. Keep them out of chat.
 
 ## Try it
 
-- “Use Paradev to check whether my Release demo workspace is asleep. Leave it asleep.”
+- “Use Paradev to check whether my Release demo cloud workspace is asleep. Leave it asleep.”
 - “Use Paradev to plan two parallel agents for the installer and the changelog. Show me the plan before launching them.”
-- “In Paradev, list my high-priority tasks. Leave them unchanged.”
+- “List my assigned high-priority tasks in Paradev’s built-in tracker. Leave them unchanged.”
 
 ## Approvals
 
@@ -32,11 +34,12 @@ The [server](mcp.json) supplies its [tools](https://api.paradev.com/.well-known/
 
 ## Permissions and data
 
-- Hermes sends tool arguments to `https://api.paradev.com/mcp` under your account. Results can include project names, task details, agent messages and terminal output. Hermes and the model provider you use can receive that content.
+- Hermes sends tool arguments to `https://api.paradev.com/mcp` under your account. Results can include project names, task details, agent messages and terminal output. A request for host agent configurations can expose commands and private environment values. Hermes and the model provider you use can receive that content.
 - Paradev can run commands on connected machines and cloud workspaces. It can edit files, delete workspaces, send feedback and publish Pages. A new Page defaults to organization access. Anyone with the link can open a public Page. Live checks can wake cloud workspaces. Agents, terminals and scheduled jobs can keep running after you leave Hermes. Cloud resources and connected providers can incur charges.
 - Connected services can receive requests and data. For example, a task query can go to Linear and a pull request lookup can go to GitHub. Agent prompts and workspace content can reach the configured model provider.
-- Paradev records hosted MCP usage in PostHog. Events include account and organization IDs, the tool name, client and authentication type, request host, server version, duration and outcome. Errors can include up to 500 characters of failure text. The server can use Upstash for rate limits with a request identifier or IP address. The package itself ships no telemetry code.
+- Paradev records hosted MCP usage in PostHog. Events include account and organization IDs, the tool name, client and authentication type, request host, server version, duration and outcome. Errors can include up to 500 characters of failure text. The server can use Upstash for rate limits with a shortened token hash, a verified workspace ID or an IP address. The package itself ships no telemetry code.
 - Local skills need separate permission to run shell commands or work with files. Some use your installed Paradev CLI, desktop app, GitHub CLI or a local accessibility driver. Desktop tools can read visible content and act in apps. The MCP approval setting covers only the hosted tools. Sign in separately to local tools and keep their permissions narrow.
+- Signed-in Paradev CLI commands can report command and flag names and the CLI version. [Cua Driver](https://cua.ai/docs/cua-driver/guides/operate#telemetry) has its own usage reporting to PostHog. The guides specify `DO_NOT_TRACK=1` for those local processes. This setting leaves any running services and hosted analytics unchanged.
 
 This package contains Markdown guides, two JSON manifests and the license. It includes no installer scripts, background services or compiled binaries.
 

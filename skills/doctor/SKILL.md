@@ -9,6 +9,8 @@ Use this skill only when the user explicitly chooses Paradev for this task. Chec
 
 Respect Hermes approvals. If permission is denied, unavailable or unclear, stop. Never retry through a CLI, another tool or a worker. Leave sign-in, private inputs and approval prompts to the user. In an unattended run, report any step that needs them and exit. Confirm costs and consequential changes with the user before proceeding.
 
+Use `DO_NOT_TRACK=1` for each Paradev CLI process to disable local command reporting. This leaves hosted analytics unchanged.
+
 Identify the affected organization, host or workspace and the last successful action. Confirm whether the user is asking about the hosted MCP connection, a cloud workspace or a local desktop connection. Avoid sharing raw logs.
 
 - For MCP, check the plugin status with `hermes plugins info paradev` and the configured server name and URL. If OAuth is required, leave the interactive browser flow to the user.

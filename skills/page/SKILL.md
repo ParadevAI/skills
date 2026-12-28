@@ -13,8 +13,8 @@ Confirm the content, title, audience and whether to create a Page or update one.
 
 Prepare a self-contained HTML document. Inline scripts and styles, embed data and avoid dynamic code evaluation. Network requests from scripts are blocked. Inspect the rendered Page at phone and desktop widths. Remove private data and unintended external resources.
 
-Show the proposed content and get permission to publish. Pass the document as `html` to `pages_publish`. Set `visibility` explicitly. Use `just_me` for private work. The server default is `org`. With `everyone`, anyone with the link can read the Page. Include `pageId` for a new version. Reusing the same workspace and entry path can also update an existing Page.
+Show the proposed content and get permission to publish. Pass the approved `title` and document as `html` to `pages_publish`. Set `visibility` explicitly. Use `just_me` for private work. The server default is `org`. With `everyone`, anyone with the link can read the Page. Include `pageId` for a new version. Reusing the same workspace and entry path can also update an existing Page.
 
 Verify the returned ID, title, served version and visibility with `pages_get`. Withhold the link on any mismatch. Return the standard Page URL only. If publication is uncertain, check existing Pages before considering any further write.
 
-For requested feedback, read `pages_comments_list` for that Page only. Confirm the reply and target before using `pages_comments_reply`. Resolve a thread only when asked.
+For requested feedback, scope `pages_comments_list` to the selected `pageId` or `slug`. Confirm the `threadId` and reply `body` before using `pages_comments_reply`. Resolve a thread only when asked.
