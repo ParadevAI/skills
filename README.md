@@ -1,249 +1,68 @@
-<div align="center">
+# Paradev for Hermes
 
-<a href="https://paradev.com"><img width="100%" alt="Paradev: run many coding agents in parallel. The Paradev desktop app with a sidebar of agent sessions grouped by project, and Claude Code finishing one task while other agents work." src="https://paradev.com/images/readme/banner.gif" /></a>
+Run coding agents in separate Paradev workspaces and check their progress from Hermes. You can also look up tasks, review an automation or publish a Page. Each skill applies only when you choose Paradev for the task.
 
-### Paradev plugin
+## Install and connect
 
-Skills and an MCP connection that let your coding agent drive Paradev.
+Use Hermes **1.0.0 or later**. Check with `hermes --version` before installing from source. Older clients can lose the approval setting when you add the OAuth connection.
 
-**Install for:** <img height="16" valign="middle" alt="" src="https://raw.githubusercontent.com/paradevai/paradev/main/packages/ui/src/assets/icons/preset-icons/claude.svg" />&nbsp;[**Claude Code**](#claude-code) &nbsp;&bull;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/paradevai/paradev/main/packages/ui/src/assets/icons/preset-icons/hermes-white.svg" /><img height="16" valign="middle" alt="" src="https://raw.githubusercontent.com/paradevai/paradev/main/packages/ui/src/assets/icons/preset-icons/hermes.svg" /></picture>&nbsp;[**Hermes**](#hermes) &nbsp;&bull;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/paradevai/paradev/main/packages/ui/src/assets/icons/preset-icons/codex-white.svg" /><img height="16" valign="middle" alt="" src="https://raw.githubusercontent.com/paradevai/paradev/main/packages/ui/src/assets/icons/preset-icons/codex.svg" /></picture>&nbsp;[**Codex**](#codex-cursor-gemini-cli-and-others) &nbsp;&bull;&nbsp; <img height="16" valign="middle" alt="" src="https://raw.githubusercontent.com/paradevai/paradev/main/packages/ui/src/assets/icons/preset-icons/cursor.svg" />&nbsp;[**Cursor**](#codex-cursor-gemini-cli-and-others) &nbsp;&bull;&nbsp; <img height="16" valign="middle" alt="" src="https://raw.githubusercontent.com/paradevai/paradev/main/packages/ui/src/assets/icons/preset-icons/gemini.svg" />&nbsp;[**Gemini CLI**](#codex-cursor-gemini-cli-and-others) &nbsp;&bull;&nbsp; [**Any MCP client**](#any-mcp-client)
+When the Paradev entry is available in your catalog, run these commands in an interactive terminal.
 
-[Documentation](https://docs.paradev.com) &nbsp;&bull;&nbsp; [MCP server](https://docs.paradev.com/mcp-server) &nbsp;&bull;&nbsp; [Discord](https://discord.gg/cZeD9WYcV7)
-
-[![Version](https://img.shields.io/github/v/tag/paradevai/skills?label=version&sort=semver&style=flat)](https://github.com/paradevai/skills/tags)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](https://github.com/paradevai/paradev/blob/main/LICENSE.md)
-
-</div>
-
-## What's in the plugin
-
-Paradev (formerly Superset) runs coding agents in parallel, each in its own workspace. This
-plugin lets your agent drive Paradev for you: create workspaces, start and monitor agents, manage
-tasks, schedule automations, publish pages, and lay out panes in the desktop app.
-
-| Part | What it does |
-|---|---|
-| **Skills** | Guides that teach your agent to use Paradev. The [full list](#skills) is below. |
-| **MCP connection** | Connects your agent to the Paradev server at `https://api.paradev.com/mcp`. |
-| **Command** | `/paradev-automation` edits one automation's prompt, shows its recent runs, or starts a one-off run. |
-
-## Get started
-
-### 1. Add the plugin to your agent
-
-If you use the Paradev desktop app, skip this step. The app already installs the skills and keeps
-them up to date.
-
-#### Claude Code
-
-```text
-/plugin marketplace add paradevai/skills
-/plugin install paradev@paradev
-```
-
-The skills answer to `paradev:<skill>`. Do not also install it when you use the desktop app:
-Claude Code then loads this copy and skips the app's. If you installed `superset@superset`
-before, keep one of the two, not both.
-
-#### Hermes
-
-```bash
-hermes plugins install paradevai/skills --enable
+```sh
+hermes plugins install paradev --enable
+hermes plugins info paradev
 hermes mcp add paradev --url https://api.paradev.com/mcp --auth oauth
 ```
 
-The second command signs you in to the Paradev MCP server.
+For a source install during review, replace the first command with `hermes plugins install ParadevAI/skills --ref <reviewed-commit-sha> --enable`. Use the full commit ID from the [catalog submission](https://github.com/NousResearch/hermes-agent/pull/177833). This edition lives on `distribution/hermes-mcp`. Installing the default branch gives you a different package.
 
-#### Codex, Cursor, Gemini CLI, and others
+Before connecting, review [how Paradev handles your data](#permissions-and-data), including account-linked analytics. If you already have a server named `paradev`, check its URL and approval settings before making changes. Complete sign-in in your browser and check the Paradev organization before granting access. Hermes manages the OAuth credentials. Keep them out of chat.
 
-```bash
-npx skills add https://paradev.com
-```
+## Try it
 
-The skills install as `paradev-<name>`. This installs the skills only. For the MCP connection, see
-[Any MCP client](#any-mcp-client).
+- “Use Paradev to check whether my Release demo workspace is asleep. Leave it asleep.”
+- “Use Paradev to plan two parallel agents for the installer and the changelog. Show me the plan before launching them.”
+- “In Paradev, list my high-priority tasks. Leave them unchanged.”
 
-#### Any MCP client
+## Approvals
 
-Connect `https://api.paradev.com/mcp`. This gives your agent Paradev's tools, but not the skills.
-To connect a specific client, see [paradev.com/mcp-install](https://paradev.com/mcp-install).
+The [manifest](plugin.json) marks the hosted server `untrusted`. With default settings Hermes asks before running each MCP tool, including reads, workspace deletion and Page publishing. Review the arguments and decline any call you did not request. Remembered approvals and explicit settings can change when Hermes asks. A same-name native server with an explicit trust value can override this setting.
 
-### 2. Sign in
+The [server](mcp.json) supplies its [tools](https://api.paradev.com/.well-known/mcp/server-card.json) at runtime. The package commit pins the files here. Paradev can change the tools independently. The skills guide how to use them and do not limit account permissions.
 
-The first time your agent uses the Paradev MCP server, it asks you to sign in to Paradev in your
-browser. In Claude Code, you can also run `/mcp`.
+## Permissions and data
 
-### 3. Install the `paradev` CLI
+- Hermes sends tool arguments to `https://api.paradev.com/mcp` under your account. Results can include project names, task details, agent messages and terminal output. Hermes and the model provider you use can receive that content.
+- Paradev can run commands on connected machines and cloud workspaces. It can edit files, delete workspaces, send feedback and publish Pages. A new Page defaults to organization access. Anyone with the link can open a public Page. Live checks can wake cloud workspaces. Agents, terminals and scheduled jobs can keep running after you leave Hermes. Cloud resources and connected providers can incur charges.
+- Connected services can receive requests and data. For example, a task query can go to Linear and a pull request lookup can go to GitHub. Agent prompts and workspace content can reach the configured model provider.
+- Paradev records hosted MCP usage in PostHog. Events include account and organization IDs, the tool name, client and authentication type, request host, server version, duration and outcome. Errors can include up to 500 characters of failure text. The server can use Upstash for rate limits with a request identifier or IP address. The package itself ships no telemetry code.
+- Local skills need separate permission to run shell commands or work with files. Some use your installed Paradev CLI, desktop app, GitHub CLI or a local accessibility driver. Desktop tools can read visible content and act in apps. The MCP approval setting covers only the hosted tools. Sign in separately to local tools and keep their permissions narrow.
 
-The skills run the `paradev` CLI when your agent has no Paradev MCP tools, and for the steps that
-the server does not cover, such as browser panes and pane layouts. The desktop app includes the
-CLI. To install it on its own, follow
-[Install the CLI](https://docs.paradev.com/cli/getting-started), then sign in:
+This package contains Markdown guides, two JSON manifests and the license. It includes no installer scripts, background services or compiled binaries.
 
-```bash
-paradev auth login      # opens your browser to sign in
-paradev auth whoami     # confirms the account and organization
-```
-
-`superset` is an alias for the same binary. For CI or a headless machine, pass an API key with
-`--api-key` or set `PARADEV_API_KEY`. Create the key in the desktop app, under **Settings → API
-Keys**.
-
-### 4. Ask your agent
-
-For example: "Split this refactor across three agents and tell me when they finish", or "What did
-my agents do while I was away?"
-
-## What your agent can do
-
-<table>
-<tr>
-<td width="50%" valign="middle">
-
-### Run agents in parallel
-
-Your agent creates workspaces on new branches, starts coding agents in them with a prompt, sends
-follow-ups, and collects the results. Agents that edit code each get their own workspace and
-branch. They run on a Paradev host: the desktop app, a machine that runs `paradev start`, or a
-cloud workspace.
-
-[`orchestrate` skill →](skills/orchestrate/SKILL.md)
-
-</td>
-<td width="50%">
-<a href="skills/orchestrate/SKILL.md"><img src="https://paradev.com/images/readme/cli-demo.gif" alt="Creating a workspace with an agent from the superset CLI, then listing workspaces" width="100%" /></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Schedule automations
-
-Turn a recurring chore into an agent that runs on a schedule, or on an event from GitHub, Linear,
-Slack, Sentry, or email. Automations need the Pro plan.
-
-[`automate` skill →](skills/automate/SKILL.md)
-
-</td>
-<td width="50%">
-<a href="skills/automate/SKILL.md"><img src="https://paradev.com/images/readme/automations.png" alt="The Automations list with event and schedule triggers and the last run of each" width="100%" /></a>
-</td>
-</tr>
-</table>
-
-Your agent can also:
-
-- **Check on your agents.** [`standup`](skills/standup/SKILL.md) reports what finished, what
-  needs review, and what is blocked. It reads your workspaces, tasks, and agent terminals, and
-  changes nothing unless you ask.
-- **Test its work in a browser.** [`browser`](skills/browser/SKILL.md) opens pages in a workspace
-  browser pane, takes screenshots, reads the console, and clicks through flows. Browser panes need
-  the desktop app.
-- **Use desktop apps.** [`computer`](skills/computer/SKILL.md) works through a separate
-  accessibility driver, Cua Driver or Peekaboo, and not through Paradev.
-- **Publish pages.** [`page`](skills/page/SKILL.md) publishes an HTML page to a link and answers
-  the comments that readers pin to it.
-- **Set things up.** [`environment`](skills/environment/SKILL.md) prepares cloud environments,
-  [`plugins`](skills/plugins/SKILL.md) installs plugins and connects their accounts, and
-  [`setup`](skills/setup/SKILL.md) makes a repo Paradev-ready.
-- **Fix Paradev problems.** [`doctor`](skills/doctor/SKILL.md) finds and fixes connection, host,
-  terminal, sign-in, and update problems.
+[Privacy](https://paradev.com/privacy) · [Subprocessors](https://paradev.com/subprocessors) · [MCP documentation](https://docs.paradev.com/mcp-server) · [Support](https://paradev.com/contact)
 
 ## Skills
 
-<!-- BEGIN bundled-skills (generated by `bun run generate:skills`) -->
-- `10x`: Audit your Paradev usage and set up the features you're missing
-- `automate`: Turn a recurring chore into a scheduled Paradev automation
-- `browser`: Open, screenshot, read, and drive web pages in a workspace browser pane
-- `computer`: Operate native desktop apps and windows through an accessibility driver
-- `contribute`: Fork, set up, and open a merge-ready PR against paradevai/paradev
-- `doctor`: Diagnose and fix Paradev connection, host, terminal, auth, or update problems
-- `environment`: Set up a cloud environment so new workspaces start ready
-- `feedback`: Report a Paradev bug, feature request, or feedback privately or on GitHub
-- `integrations`: List and call the tools your connected integrations expose
-- `orchestrate`: Coordinate coding agents through Paradev CLI
-- `page`: Publish a self-contained HTML page to a shareable URL and answer the comments on it
-- `panes`: Arrange panes and the right sidebar in a Paradev workspace
-- `plugins`: Install plugins, connect their accounts, and call their MCP tools
-- `setup`: Make a repo Paradev-ready with .paradev/config.toml
-- `standup`: Digest of what your Paradev agents did and what needs you
-<!-- END bundled-skills -->
+| Skill | Purpose |
+| --- | --- |
+| [`paradev:10x`](skills/10x/SKILL.md) | Review a Paradev workflow |
+| [`paradev:automate`](skills/automate/SKILL.md) | Set up a recurring Paradev job |
+| [`paradev:browser`](skills/browser/SKILL.md) | Test a web page in a Paradev browser pane |
+| [`paradev:computer`](skills/computer/SKILL.md) | Control desktop apps with a local driver |
+| [`paradev:contribute`](skills/contribute/SKILL.md) | Prepare a contribution to Paradev |
+| [`paradev:doctor`](skills/doctor/SKILL.md) | Diagnose a Paradev connection or workspace |
+| [`paradev:environment`](skills/environment/SKILL.md) | Prepare a Paradev cloud environment |
+| [`paradev:feedback`](skills/feedback/SKILL.md) | Report feedback about Paradev |
+| [`paradev:integrations`](skills/integrations/SKILL.md) | Use a connected service through Paradev |
+| [`paradev:orchestrate`](skills/orchestrate/SKILL.md) | Run coding agents in parallel |
+| [`paradev:page`](skills/page/SKILL.md) | Publish or update a Paradev Page |
+| [`paradev:panes`](skills/panes/SKILL.md) | Arrange panes in a Paradev workspace |
+| [`paradev:paradev-mcp`](skills/paradev-mcp/SKILL.md) | Connect to Paradev over MCP |
+| [`paradev:plugins`](skills/plugins/SKILL.md) | Find and connect a Paradev plugin |
+| [`paradev:setup`](skills/setup/SKILL.md) | Configure a repository for Paradev |
+| [`paradev:standup`](skills/standup/SKILL.md) | Review recent agent activity |
 
-## How it works
+## Source
 
-The plugin connects your agent to the Paradev MCP server, `https://api.paradev.com/mcp`:
-`.mcp.json` declares it for Claude Code and `mcp.json` for agents that read the Agent Plugins
-format. When your agent has the Paradev MCP tools, `10x`, `automate`, `environment`,
-`orchestrate`, `page`, and `standup` use them, and `doctor` and `feedback` use them for some
-steps. Otherwise they run the local `paradev` CLI through Bash. The other skills and the
-`paradev-automation` command work only on your machine.
-
-- Skills that work with your account read and change workspaces, agents, terminals, tasks,
-  automations, environments, pages, and desktop panes.
-- Skills that call a plugin or a connected integration use `paradev mcp`. It sends tool calls to
-  the Paradev API, which attaches the stored credential and forwards the call to that
-  integration's MCP server.
-- **`browser`** drives the browser pane in a Paradev workspace. It uses Browser Use only when a
-  pane cannot reach the page, and asks before it installs anything.
-- **`computer`** drives desktop apps through Cua Driver or Peekaboo, and asks which to install
-  if neither is present.
-- **`feedback`** uses `paradev feedback`, or the GitHub CLI (`gh`) for a public issue.
-- **`contribute`** uses the GitHub CLI (`gh`).
-- **`10x`** and **`standup`** each include a read-only shell script
-  (`skills/10x/scripts/audit.sh`, `skills/standup/scripts/sweep.sh`). The scripts call the
-  `paradev` CLI and print JSON.
-
-## Data handling
-
-- The CLI sends requests to the Paradev API as your signed-in account.
-- Integration credentials stay on the Paradev server. No integration token is written to your
-  machine.
-- Your agent client (for example Claude Code or Codex) stores and manages the sign-in token for
-  the Paradev MCP server. The plugin does not store it.
-- `page` uploads the HTML you choose and makes it visible to your organization.
-- `feedback` sends a report privately to the Paradev team, or opens a public GitHub issue. It
-  asks before it includes repository contents, terminal output, or logs.
-- `standup` only reads your account. It changes nothing unless you ask.
-- The `10x` audit only reads your account. It changes nothing unless you ask.
-
-<details>
-<summary><strong>FAQ</strong></summary>
-<br />
-
-<details>
-<summary>Why is the repository called <code>skills</code>?</summary>
-<br />
-
-It started as a collection of skills. It now holds the whole plugin: the skills, the MCP
-connection, and the `paradev-automation` command.
-
-</details>
-
-<details>
-<summary>Is this the same as the Paradev MCP server?</summary>
-<br />
-
-No. The MCP server at `https://api.paradev.com/mcp` gives any MCP client Paradev's tools. This
-plugin connects your agent to that server and adds skills that teach the agent how to use Paradev.
-
-</details>
-
-<details>
-<summary>Do I need the Paradev desktop app?</summary>
-<br />
-
-Not for most skills. They need the `paradev` CLI or the Paradev MCP tools, and a Paradev account.
-To run agents, you also need a Paradev host: the desktop app, a machine that runs `paradev start`,
-or a cloud workspace (paid plans). The `panes` skill and browser panes need the desktop app,
-because panes live there. Without the app, the `browser` skill can use Browser Use instead.
-
-</details>
-
-</details>
-
-## Source and license
-
-The source is [`plugins/paradev`](https://github.com/paradevai/paradev/tree/main/plugins/paradev)
-in paradevai/paradev. [paradevai/skills](https://github.com/paradevai/skills) is a generated copy,
-so send changes to paradevai/paradev. The plugin is
-[MIT licensed](https://github.com/paradevai/paradev/blob/main/LICENSE.md).
+This Hermes edition adapts the [Paradev skills release](https://github.com/ParadevAI/skills/tree/648dd1b8cb411c087b231100a73fbf5c10987fff). Its approvals, setup steps and task guides are specific to Hermes. [MIT license](LICENSE.md).

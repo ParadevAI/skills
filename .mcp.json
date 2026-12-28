@@ -1,8 +1,0 @@
-{
-	"mcpServers": {
-		"paradev": {
-			"type": "http",
-			"url": "https://api.paradev.com/mcp"
-		}
-	}
-}
