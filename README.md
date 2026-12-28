@@ -6,7 +6,7 @@ Run coding agents in separate Paradev workspaces and check their progress from H
 
 Use Hermes **1.0.0 or later**. Check with `hermes --version` before installing from source. Older clients can lose the approval setting when you add the OAuth connection.
 
-Before connecting, review [how Paradev handles your data](#permissions-and-data), including account-linked analytics. If you already have a server named `paradev`, check its URL and approval settings before making changes.
+Before enabling the plugin, review [how Paradev handles your data](#permissions-and-data), including account-linked analytics. Hermes may contact the server during tool discovery. If you already have a server named `paradev`, check its URL and approval settings before making changes.
 
 When the Paradev entry is available in your catalog, run these commands in an interactive terminal.
 
@@ -28,7 +28,9 @@ Complete sign-in in your browser and check the Paradev organization before grant
 
 ## Approvals
 
-The [manifest](plugin.json) marks the hosted server `untrusted`. With default settings Hermes asks before running each MCP tool, including reads, workspace deletion and Page publishing. Review the arguments and decline any call you did not request. Remembered approvals and explicit settings can change when Hermes asks. A same-name native server with an explicit trust value can override this setting.
+The [manifest](plugin.json) marks the hosted server `untrusted`. With default settings Hermes asks before running each MCP tool, including reads, workspace deletion and Page publishing. Review the arguments, prefer one-time approval and decline any call you did not request. Remembered approvals and explicit settings can change when Hermes asks. A same-name native server with an explicit trust value can override this setting.
+
+Each skill asks the assistant to explain hosted analytics and get your agreement before the first hosted call in a conversation. This is a written instruction. Direct tool calls can skip the skill. The plugin cannot disable reporting on the server. If you do not agree, leave the hosted connection disabled.
 
 The [server](mcp.json) supplies its [tools](https://api.paradev.com/.well-known/mcp/server-card.json) at runtime. The package commit pins the files here. Paradev can change the tools independently. The skills guide how to use them and do not limit account permissions.
 
